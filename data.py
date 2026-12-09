@@ -2,8 +2,7 @@ import json
 import os
 from dataclasses import dataclass, field
 
-from ..tiles.tile import Tile
-from ..tiles.ruleTile import Neighbor, NeighborCondition, Rule, RuleTile, RuleTransform
+from .engine_link import Neighbor, NeighborCondition, Rule, RuleTile, RuleTransform, Tile
 
 FORMAT_VERSION = 1
 

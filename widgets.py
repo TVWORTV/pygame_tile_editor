@@ -11,8 +11,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ..tiles.ruleTile import NeighborCondition
 from .data import NeighborSpec
+from .engine_link import NeighborCondition
 
 GREEN = QColor(90, 210, 120)
 RED = QColor(235, 90, 90)

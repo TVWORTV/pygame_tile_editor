@@ -20,8 +20,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ..tiles.ruleTile import RuleTransform
 from .data import RuleSpec, RuleTileSpec, TileSpec
+from .engine_link import RuleTransform
 from .widgets import NeighborGrid, SpriteField, SpritePalette
 
 

@@ -4,12 +4,20 @@ PySide6 GUI for building tilemaps with the engine's `Tile` and `RuleTile` classe
 
 ## Setup
 
-Place this folder inside the engine package (next to `tiles/`, `files/`, ...), then:
+    pip install PySide6 pygame
 
-    pip install PySide6
-    python -m engine.tile_editor [project.tileproj]
+The editor uses the engine's `Tile` and `RuleTile` classes, so the engine must be on disk. Replace `engine` and `tile_editor` below with your folder names.
 
-Run it from the directory that contains the engine folder (use your actual folder name instead of `engine`).
+| Where you are | Layout | Command |
+| --- | --- | --- |
+| This repo | engine folder next to the repo (or inside it) | `python __main__.py [project.tileproj]` |
+| Engine folder | `engine/tile_editor/` | `python tile_editor [project.tileproj]` |
+| Game folder | `game/engine/tile_editor/` | `python -m engine.tile_editor [project.tileproj]` |
+
+If the engine is somewhere else, set `TILE_EDITOR_ENGINE` to its path:
+
+    TILE_EDITOR_ENGINE=/path/to/engine python __main__.py        # macOS / Linux
+    $env:TILE_EDITOR_ENGINE="C:\path\to\engine"; python __main__.py   # Windows PowerShell
 
 ## Assets tab
 

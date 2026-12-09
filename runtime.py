@@ -1,4 +1,5 @@
 from .data import ProjectData, compile_assets
+from .engine_link import engine_module
 
 
 class LoadedProject:
@@ -13,7 +14,7 @@ class LoadedProject:
         return self.data.tilemap_names()
 
     def build_tilemap(self, name, chunk_size=16):
-        from ..tiles.tilemap import Tilemap
+        Tilemap = engine_module("tiles.tilemap").Tilemap
 
         spec = self.data.tilemap(name)
         if spec is None:
@@ -33,7 +34,7 @@ class LoadedProject:
 
 
 def load_project(path):
-    from ..files.assets import Assets
+    Assets = engine_module("files.assets").Assets
 
     data = ProjectData.load(path)
     tileset = Assets.get_images_from_sheet(data.tileset_path, data.tile_width, data.tile_height)
